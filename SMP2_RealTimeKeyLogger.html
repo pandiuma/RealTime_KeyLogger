@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Time Key Logger</title>
+    <style>
+.container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+     #keyList {
+      text-align: left;
+      padding: 10px;
+      border-radius: 5px;
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid black;
+    }
+   
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Real Time Key Logger</h2>
+        <input type="text" id="keyInput" placeholder="Type something..." autofocus />
+        <p>Last Key Pressed: <span id="lastKey">None</span></p>
+        <div id="keyList">Pressed Keys:</div>
+    </div>
+    <script>
+        const input = document.getElementById('keyInput');
+        const lastKey = document.getElementById('lastKey');
+        const keyList = document.getElementById('keyList');
+        input.addEventListener('keydown', (event) => {
+            lastKey.textContent = event.key;
+            const keySpan = document.createElement('span');
+            keySpan.textContent = event.key;
+            keyList.appendChild(keySpan);
+        });
+      
+    </script>
+
+</body>
+
+</html>
